@@ -1,0 +1,57 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: rgba(68, 147, 248, 0.12);
+  color: #4493f8;
+  font-size: 0.875em;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(68, 147, 248, 0.3);
+  transition: background 0.15s, border-color 0.15s;
+  user-select: none;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+
+  &:hover {
+    background: rgba(68, 147, 248, 0.22);
+    border-color: rgba(68, 147, 248, 0.55);
+  }
+
+  &--editing {
+    padding: 4px 8px;
+    background: rgba(68, 147, 248, 0.06);
+    border-color: #4493f8;
+    box-shadow: 0 0 0 2px rgba(68, 147, 248, 0.2);
+    border-radius: 8px;
+    // Expand to fit full expression — up to 640px, shrinks on small screens
+    width: min(640px, 78vw);
+    min-width: 200px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+}
+
+.chip-textarea {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #4493f8;
+  font-size: 0.875em;
+  font-family: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+  line-height: 1.5;
+  resize: none;
+  padding: 0;
+  overflow: hidden;
+  // height is set dynamically via autoResize()
+  min-height: 1.2em;
+}

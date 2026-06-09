@@ -1,0 +1,19 @@
+@if (isEditing()) {
+  <span class="chip chip--editing">
+    <textarea
+      #editInput
+      class="chip-textarea"
+      rows="1"
+      [value]="editValue()"
+      (input)="onEditInput($event)"
+      (blur)="onBlur()"
+      (keydown)="onKeyDown($event)"
+    ></textarea>
+  </span>
+} @else {
+  <span
+    class="chip"
+    title="Double-click to edit original code"
+    (dblclick)="onDblClick()"
+  >[{{ label() }}]</span>
+}

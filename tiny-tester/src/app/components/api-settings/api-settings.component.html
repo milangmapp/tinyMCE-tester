@@ -1,0 +1,53 @@
+<div class="overlay" (click)="close()">
+  <div class="panel" (click)="$event.stopPropagation()">
+
+    <div class="panel-header">
+      <h2 class="panel-title">Settings</h2>
+      <button class="close-btn" (click)="close()" aria-label="Close">✕</button>
+    </div>
+
+    <div class="panel-body">
+      <div class="field">
+        <label class="field-label">OpenAI API Key</label>
+        <p class="field-hint">
+          Enables AI-powered explanations and rule suggestions. Without a key, local template
+          formatting still works perfectly.
+        </p>
+        <div class="key-row">
+          <input
+            class="key-input"
+            [type]="showKey() ? 'text' : 'password'"
+            placeholder="sk-..."
+            [value]="apiKey()"
+            (input)="apiKey.set($any($event.target).value)"
+          />
+          <button class="toggle-btn" (click)="showKey.set(!showKey())" type="button">
+            {{ showKey() ? '🙈' : '👁' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button
+          class="btn btn--primary"
+          type="button"
+          (click)="save()"
+          [disabled]="!apiKey().trim()"
+        >
+          {{ saved() ? '✓ Saved!' : 'Save Key' }}
+        </button>
+        @if (hasKey) {
+          <button class="btn btn--danger" type="button" (click)="clear()">
+            Remove Key
+          </button>
+        }
+      </div>
+
+      <p class="warning-note">
+        ⚠️ Your API key is stored only in your browser's local storage and is sent exclusively
+        to OpenAI's API — never to any other server.
+      </p>
+    </div>
+
+  </div>
+</div>
